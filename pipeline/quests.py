@@ -11,6 +11,7 @@ ALLIANCE = 1 | 4 | 8 | 64 | 4294967296
 FACTIONS = {"H": HORDE, "A": ALLIANCE}
 
 LEVEL_SPREAD_SCALED = 10                        # a level range wider than this means a scaling creature
+CREDIT_LEVEL_GAP = 15                           # kill target this many levels above the quest: a credit marker
 SORT_SEASONAL = -22                             # quest sort "Seasonal" (holiday quests)
 NPC_FLAG_FLIGHT = 8                             # flight master bit of the Classic npc flags
 
@@ -469,6 +470,16 @@ class FactionBuilder(object):
 
     def _objectives(self, qid, rec, vm):
         obj = _list(rec.get("objectives"), 6)
+        quest_level = rec.get("questLevel") or 0
+
+        def target_level(key):
+            # A kill target far above the quest level is a hidden credit marker (e.g. "Credit", level 60, for a level
+            # 11 quest): the game counts it for going somewhere or using something, nobody fights it.
+            lv, elite = self.level_of(key)
+            if quest_level > 0 and lv >= quest_level + CREDIT_LEVEL_GAP:
+                return 0, False
+            return lv, elite
+
         out = []
         counts = {}
         cast = False
@@ -494,7 +505,7 @@ class FactionBuilder(object):
                 self.ref_npc(nid)
             srcs = [("n%d" % n, (self.q.npcs.get(n) or {}).get("spawns")) for n in ids]
             o = {"t": "use" if cast else "kill", "id": ["n", base or ids[0]],
-                 "p": self.places.cluster(srcs, self.level_of)}
+                 "p": self.places.cluster(srcs, target_level)}
             if base:
                 self.ref_npc(base)
             c = counts.get("n%d" % (base or 0))
@@ -511,7 +522,7 @@ class FactionBuilder(object):
             if not self.ref_npc(nid):
                 continue
             o = {"t": "use" if cast else "kill", "id": ["n", nid],
-                 "p": self.places.cluster([("n%d" % nid, self.q.npcs[nid].get("spawns"))], self.level_of)}
+                 "p": self.places.cluster([("n%d" % nid, self.q.npcs[nid].get("spawns"))], target_level)}
             if counts.get("n%d" % nid):
                 o["c"] = counts["n%d" % nid]
             if isinstance(e[1], str):
