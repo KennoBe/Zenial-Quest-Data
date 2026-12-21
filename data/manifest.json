@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "revision": "a50bceee35d61766",
+ "game": "1.60.1.71542",
+ "files": {
+  "horde": {
+   "file": "quest-horde.json",
+   "sha256": "e12669d2bb84327d38f1b10f7275db31c805ba5c22c5dc6ae515ae16ff2e399e",
+   "bytes": 3079287,
+   "counts": {
+    "quests": 3803,
+    "npcs": 5587,
+    "objects": 878,
+    "items": 2334,
+    "places": 6689,
+    "withXp": 2860,
+    "new": 1125,
+    "withGerman": 3620,
+    "flightPoints": 36,
+    "inns": 31
+   }
+  },
+  "alliance": {
+   "file": "quest-alliance.json",
+   "sha256": "dd4545c7c9092d57a7367728b1b047ec77f273c2984341e84fbfb0f399e8bb9a",
+   "bytes": 3246476,
+   "counts": {
+    "quests": 4110,
+    "npcs": 6016,
+    "objects": 962,
+    "items": 2354,
+    "places": 6928,
+    "withXp": 3161,
+    "new": 1223,
+    "withGerman": 3928,
+    "flightPoints": 37,
+    "inns": 32
+   }
+  }
+ },
+ "sources": [
+  {
+   "name": "wago.tools (game tables, product wowf)",
+   "url": "https://wago.tools/db2",
+   "license": "game data, see README",
+   "version": "1.60.1.71542"
+  },
+  {
+   "name": "Questie/QuestieDB (Forever release)",
+   "url": "https://github.com/Questie/QuestieDB",
+   "license": "GPL-3.0 terms, see README",
+   "version": "v1.1.15 (8495a119bb78)"
+  },
+  {
+   "name": "vmangos/core (db_latest, db-sqlite)",
+   "url": "https://github.com/vmangos/core/releases/tag/db_latest",
+   "license": "GPL-2.0-or-later",
+   "version": "89a0aef"
+  }
+ ]
+}

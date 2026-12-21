@@ -1,0 +1,58 @@
+name: Update quest data
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-quest-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Find the current game build
+        id: build
+        run: echo "version=$(python -c 'from pipeline import fetch; print(fetch.latest_wago_build())')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache wago tables
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/wago
+          key: wago-${{ steps.build.outputs.version }}
+
+      - name: Build data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BUILD: ${{ steps.build.outputs.version }}
+        run: python -u -m pipeline.build --build "$BUILD"
+
+      - name: Validate data
+        run: python -m pipeline.validate
+
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "Update quest data"
+            git push
+          else
+            echo "No data changes"
+          fi
