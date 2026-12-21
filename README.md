@@ -30,7 +30,7 @@ Each data file is UTF-8 JSON with LF line endings, one record per line, records 
 
 ```
 {"schema":1, "game":"<wago build>", "faction":"H"|"A",
- "travel":{"flight":[[node, npc, place], ...], "nodes":{"<node>":{"n","de"}}, "paths":[[from, to, seconds], ...], "inns":[[npc, place], ...]},
+ "travel":{"flight":[[node, npc, place], ...], "nodes":{"<node>":{"n","de"}}, "paths":[[from, to, seconds], ...], "inns":[[npc, place], ...], "transports":[[taxi path, "z" zeppelin | "s" ship, round trip seconds, place, place], ...]},
  "zones":{"<area id>":{...}}, "quests":{...}, "npcs":{...}, "objects":{...}, "items":{...},
  "places":[{...}, ...]}
 ```

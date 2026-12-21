@@ -14,6 +14,19 @@ LEVEL_SPREAD_SCALED = 10                        # a level range wider than this 
 CREDIT_LEVEL_GAP = 15                           # kill target this many levels above the quest: a credit marker
 SORT_SEASONAL = -22                             # quest sort "Seasonal" (holiday quests)
 NPC_FLAG_FLIGHT = 8                             # flight master bit of the Classic npc flags
+# Ships and zeppelins between the continents: taxi path of the transport (gameobject data0 in vmangos), kind (z zeppelin,
+# s ship), factions that may use it, the zone of each stop by node index (the zone rectangles overlap at the coasts, so
+# the zone is set here; the point comes from TaxiPathNode) and the round trip in seconds (vmangos transports.period):
+# on average half of it is waiting, half the ride.
+TRANSPORTS = (
+    (302, "z", "H", {7: 14, 28: 85}, 360),           # Durotar (Orgrimmar) - Tirisfal (Undercity)
+    (285, "z", "H", {4: 33, 20: 14}, 303),           # Grom'gol - Durotar (Orgrimmar)
+    (301, "z", "H", {5: 33, 21: 85}, 333),           # Grom'gol - Tirisfal (Undercity)
+    (241, "s", "HA", {11: 17, 29: 33}, 340),         # Ratchet - Booty Bay
+    (292, "s", "A", {8: 11, 21: 15}, 311),           # Menethil - Theramore
+    (295, "s", "A", {7: 11, 24: 148}, 283),          # Menethil - Auberdine
+    (293, "s", "A", {5: 141, 17: 148}, 316),         # Rut'theran (Teldrassil) - Auberdine
+)
 
 TYPE_ELITE, TYPE_PVP, TYPE_RAID, TYPE_DUNGEON = 1, 41, 62, 81
 
@@ -618,6 +631,19 @@ class FactionBuilder(object):
                         best = (d, node)
                 if best:
                     flights.append([best[1], nid, place[0]])
+        transports = []
+        stops = self.w.transport_stops(set(t[0] for t in TRANSPORTS))
+        for pid, kind, factions, zones, seconds in TRANSPORTS:
+            if self.faction not in factions:
+                continue
+            ends = []
+            for node, cont, x, y in stops.get(pid, []):
+                zone = zones.get(node)
+                if zone and self.w.has_zone(zone):
+                    zx, zy = self.w.to_zone(zone, x, y)
+                    ends.append(self.places.add(self.places._rec(zone, round(zx, 2), round(zy, 2), x, y)))
+            if len(ends) == 2:
+                transports.append([pid, kind, seconds, ends[0], ends[1]])
         known = set(f[0] for f in flights)
         out_nodes = {}
         for f in flights:
@@ -628,4 +654,4 @@ class FactionBuilder(object):
             out_nodes[f[0]] = rec
         return {"flight": sorted(flights), "nodes": out_nodes,
                 "paths": [list(p) for p in paths if p[0] in known and p[1] in known],
-                "inns": sorted(inns)}
+                "inns": sorted(inns), "transports": transports}

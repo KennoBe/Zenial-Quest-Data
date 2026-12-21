@@ -120,6 +120,16 @@ class World(object):
             out.append((a, b, round(length / speed)))
         return sorted(out)
 
+    def transport_stops(self, path_ids):
+        """{path id: [(node index, continent, x, y)]}: the stops (nodes with a delay) of transport paths."""
+        out = {}
+        for r in fetch.read_csv(self.build, "TaxiPathNode", "enUS"):
+            pid = _i(r["PathID"])
+            if pid in path_ids and _i(r["Delay"]) > 0:
+                out.setdefault(pid, []).append((_i(r["NodeIndex"]), _i(r["ContinentID"]), _f(r["Loc_0"]),
+                                                _f(r["Loc_1"])))
+        return {k: sorted(v) for k, v in out.items()}
+
 
 DUNGEON_LINE = re.compile(r"^\s*\[(\d+)\]\s*=\s*\{\"([^\"]*)\",\s*(\{[^}]*\}|nil),\s*(\d+),\s*\{(.*)\}\},?")
 ENTRANCE = re.compile(r"\{(\d+),\s*([0-9.]+),\s*([0-9.]+)\}")
