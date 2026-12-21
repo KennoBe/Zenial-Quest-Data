@@ -6,7 +6,7 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
-| Orgrimmar | 254 | 229 | 197 | 156 | 200 | 56 |
+| Orgrimmar | 253 | 228 | 196 | 155 | 199 | 56 |
 | Brachland | 176 | 175 | 165 | 149 | 154 | 29 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
 | Undercity | 134 | 133 | 125 | 80 | 86 | 43 |
@@ -66,10 +66,10 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Red Cloud Mesa | 12 | 12 | 12 | 12 | 12 | 1 |
 | Scholomance | 11 | 9 | 10 | 10 | 11 | 0 |
 | Zul'Farrak | 10 | 10 | 10 | 9 | 8 | 1 |
+| Ironforge | 10 | 10 | 10 | 3 | 10 | 0 |
 | Maraudon | 10 | 10 | 9 | 8 | 7 | 2 |
 | Ruinen von Lordaeron | 9 | 9 | 9 | 3 | 4 | 9 |
 | Die Höhlen des Wehklagens | 9 | 9 | 8 | 9 | 8 | 0 |
-| Ironforge | 9 | 9 | 9 | 2 | 9 | 0 |
 | Westfall | 8 | 8 | 8 | 7 | 8 | 0 |
 | Blackfathom-Tiefe | 8 | 8 | 8 | 8 | 8 | 0 |
 | Versunkener Tempel | 8 | 8 | 7 | 8 | 8 | 0 |
@@ -120,7 +120,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
 | Sturmwind | 253 | 251 | 238 | 186 | 195 | 63 |
-| Ironforge | 251 | 226 | 198 | 140 | 207 | 55 |
+| Ironforge | 252 | 227 | 199 | 141 | 208 | 55 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
 | Wald von Elwynn | 140 | 140 | 116 | 92 | 103 | 47 |
 | Schlingendorntal | 121 | 121 | 110 | 103 | 112 | 18 |
@@ -201,7 +201,6 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Die Versunkene Stadt | 5 | 5 | 5 | 0 | 0 | 5 |
 | Dalaran | 4 | 4 | 4 | 4 | 3 | 4 |
 | Rut'theran | 4 | 4 | 4 | 4 | 4 | 0 |
-| Orgrimmar | 4 | 4 | 4 | 3 | 4 | 0 |
 | Der Kral von Razorfen | 4 | 4 | 4 | 4 | 4 | 0 |
 | Die Halle der Thanen | 4 | 4 | 4 | 0 | 0 | 4 |
 | Booty Bay | 3 | 3 | 3 | 1 | 0 | 3 |
@@ -209,6 +208,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Das Scharlachrote Kloster | 3 | 3 | 3 | 2 | 2 | 1 |
 | Festung Feathermoon | 3 | 3 | 1 | 3 | 3 | 0 |
 | Schwarzschlundfeste | 3 | 3 | 3 | 3 | 3 | 0 |
+| Orgrimmar | 3 | 3 | 3 | 2 | 3 | 0 |
 | Die südlichen Meere | 3 | 0 | 3 | 3 | 2 | 3 |
 | Abtei von Nordhain | 2 | 1 | 2 | 1 | 2 | 1 |
 | Aerie Peak | 2 | 2 | 2 | 2 | 0 | 2 |

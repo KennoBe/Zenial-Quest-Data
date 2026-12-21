@@ -109,6 +109,8 @@ class Places(object):
                     dungeon.setdefault(p[5], (p, set()))[1].add(key)
                 else:
                     pts.append((p, key))
+        # a fixed order, so the same data always gives the same clusters and the same rounded centres
+        pts.sort(key=lambda q: (q[0][0], q[0][1], q[0][2], q[0][3], q[0][4], q[1]))
         out = []
         for dun, (p, keys) in sorted(dungeon.items()):
             rec = self._rec(p[2], p[3], p[4], p[0], p[1])
@@ -130,8 +132,8 @@ class Places(object):
             left = [q for q in left if id(q) not in taken]
         clusters.sort(key=len, reverse=True)
         for members in clusters[:MAX_PLACES]:
-            cx = sum(m[0][0] for m in members) / len(members)
-            cy = sum(m[0][1] for m in members) / len(members)
+            cx = math.fsum(m[0][0] for m in members) / len(members)
+            cy = math.fsum(m[0][1] for m in members) / len(members)
             first = members[0][0][2]
             area = self.w.zone_at(self.w.continent(first), cx, cy, set(m[0][2] for m in members)) or first
             zx, zy = self.w.to_zone(area, cx, cy)
@@ -141,7 +143,7 @@ class Places(object):
                 comp[m[1]] = comp.get(m[1], 0) + 1
             rec["s"] = [[k, n] for k, n in sorted(comp.items())]
             rec["n"] = len(members)
-            rec["r"] = int(round(sum(math.hypot(m[0][0] - cx, m[0][1] - cy) for m in members) / len(members)))
+            rec["r"] = int(round(math.fsum(math.hypot(m[0][0] - cx, m[0][1] - cy) for m in members) / len(members)))
             self._stats(rec, sorted(comp.items()), level_of)
             out.append(self.add(rec))
         return out
