@@ -64,7 +64,7 @@ A starter or finisher has up to three places (spread spawn points of the same NP
 | `xp`, `xs` | XP at full value and its source: `q` QuestieDB, `v` vmangos; missing when unknown |
 | `r`, `cl` | race and class bit masks (Forever race bits: Skyborne Alliance 2^32, Skyborne Horde 2^33) |
 | `z` | zone (>0, AreaTable id) or quest sort (<0) |
-| `k` | kinds: `class`, `dungeon`, `elite`, `event`, `pvp`, `raid`, `rep`, `repeat`, `skill`, `spell`, `timed` |
+| `k` | kinds (`event` = holiday quest from the game event tables or quest sort Seasonal): `class`, `dungeon`, `elite`, `event`, `pvp`, `raid`, `rep`, `repeat`, `skill`, `spell`, `timed` |
 | `pg` / `ps` | prerequisites: all of / one of |
 | `pa`, `ch` | parent quest / child quests |
 | `ex` | quests that exclude this one |

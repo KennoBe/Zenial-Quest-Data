@@ -10,6 +10,8 @@ HORDE = 2 | 16 | 32 | 128 | 8589934592
 ALLIANCE = 1 | 4 | 8 | 64 | 4294967296
 FACTIONS = {"H": HORDE, "A": ALLIANCE}
 
+LEVEL_SPREAD_SCALED = 10                        # a level range wider than this means a scaling creature
+SORT_SEASONAL = -22                             # quest sort "Seasonal" (holiday quests)
 NPC_FLAG_FLIGHT = 8                             # flight master bit of the Classic npc flags
 
 TYPE_ELITE, TYPE_PVP, TYPE_RAID, TYPE_DUNGEON = 1, 41, 62, 81
@@ -242,7 +244,10 @@ class FactionBuilder(object):
             return 0, False
         lo = rec.get("minLevel") or 0
         hi = rec.get("maxLevel") or lo
-        return (lo + hi) / 2.0, (rec.get("rank") or 0) in (1, 2, 3)
+        elite = (rec.get("rank") or 0) in (1, 2, 3)
+        if hi - lo > LEVEL_SPREAD_SCALED:
+            return float(lo), elite      # a creature that scales with the player (e.g. 16-60): its own low end
+        return (lo + hi) / 2.0, elite
 
     def friendly(self, nid):
         rec = self.q.npcs.get(nid) or {}
@@ -394,7 +399,8 @@ class FactionBuilder(object):
         flags = rec.get("specialFlags") or 0
         if flags & 1:
             k.add("repeat")
-        if flags & 2 or qid in self.events:
+        # specialFlags 2 is mangos' "exploration or event" (completed by a script or area trigger), not a holiday
+        if qid in self.events or rec.get("zoneOrSort") == SORT_SEASONAL:
             k.add("event")
         if rec.get("requiredSkill"):
             k.add("skill")
