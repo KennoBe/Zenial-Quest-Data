@@ -47,7 +47,7 @@ Places are referenced by their index in `places`.
 | `x`, `y` | position in percent of the zone map |
 | `wx`, `wy` | world position in yards, for distances |
 | `d` | dungeon (AreaTable id) when the objective is inside a dungeon; `x`/`y` are then its entrance |
-| `s` | the sources spawning here: `[["n123", count], ...]` (`n` NPC, `o` object, `v` vendor) |
+| `s` | the sources spawning here: `[["n123", count], ...]` (`n` creature, `o` object, `v` friendly NPC: vendor, or hands the item over when spoken to) |
 | `n` | number of spawn points in the cluster |
 | `r` | mean distance of the spawn points from the centre, yards |
 | `lv` | mean level of the creatures here |
@@ -78,7 +78,7 @@ A starter or finisher has up to three places (spread spawn points of the same NP
 
 Objectives: `{"t": type, "id": [kind, id], "c": count, "p": [places], "y": {source: yield}, "x": text}`.
 Types: `kill`, `use` (use a quest item on the creature), `object`, `item`, `explore`, `rep`, `spell`, `hint` (extra map marks QuestieDB gives for objectives it has no spawns for; `i` is the objective index).
-`c` is missing when no source has the count; the addon reads the real count from the game once the quest is in the log. A yield is the expected number of items per kill or per opened object, from vmangos loot tables; `null` when the chance is unknown. Vendors have a yield of 1000.
+`c` is missing when no source has the count; the addon reads the real count from the game once the quest is in the log. A yield is the expected number of items per kill or per opened object, from vmangos loot tables; `null` when the chance is unknown. Friendly NPCs (`v`) have a yield of 1000.
 
 ### npcs, objects, items, zones
 

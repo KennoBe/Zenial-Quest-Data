@@ -437,6 +437,11 @@ class FactionBuilder(object):
             if not npc or not npc.get("spawns"):
                 continue
             self.ref_npc(nid)
+            if self.friendly(nid):
+                # a friendly NPC hands the item over when spoken to (reports, letters): no fight, no creature level
+                yields["v%d" % nid] = 1000.0
+                srcs.append(("v%d" % nid, npc["spawns"]))
+                continue
             y = self.npc_yield(nid, iid)
             yields["n%d" % nid] = y if y > 0 else None
             srcs.append(("n%d" % nid, npc["spawns"]))
