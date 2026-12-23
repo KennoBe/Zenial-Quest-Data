@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "revision": "08cd28b4f7a970b4",
+ "revision": "6eb936b3c2fc81ff",
  "game": "1.60.1.71542",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "b69db4be315ac7b28827021812e7bbc6e792d8d238bfd1186cfff94fdd5d75f8",
-   "bytes": 3092536,
+   "sha256": "d2f3aa44309b98da99a0024fd85e67e85bb5d5f5ae119e5326ac5b90e82c1599",
+   "bytes": 3121450,
    "counts": {
     "quests": 3803,
     "npcs": 5587,
     "objects": 878,
-    "items": 2334,
+    "items": 2384,
     "places": 6739,
     "withXp": 2860,
     "new": 1125,
@@ -22,13 +22,13 @@
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "f798dac87cde5f0774ff710ca3811cd541777ab1087a138f0c6fcfb3abd2e310",
-   "bytes": 3257349,
+   "sha256": "3ca7f38e9b2cb3ad7861ba39ce40576a66197adea017b0638abe2280f59c58dd",
+   "bytes": 3286661,
    "counts": {
     "quests": 4110,
     "npcs": 6016,
     "objects": 962,
-    "items": 2354,
+    "items": 2403,
     "places": 6966,
     "withXp": 3161,
     "new": 1223,

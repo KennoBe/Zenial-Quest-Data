@@ -7,34 +7,34 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
 | Orgrimmar | 253 | 228 | 196 | 155 | 199 | 56 |
-| Brachland | 176 | 175 | 165 | 149 | 154 | 29 |
+| Brachland | 176 | 175 | 165 | 149 | 156 | 29 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
 | Undercity | 134 | 133 | 125 | 80 | 86 | 43 |
 | Östliche Pestländer | 124 | 98 | 81 | 65 | 118 | 8 |
-| Schlingendorntal | 120 | 120 | 105 | 101 | 109 | 19 |
-| Tirisfal | 117 | 115 | 115 | 101 | 74 | 61 |
+| Schlingendorntal | 120 | 120 | 105 | 101 | 110 | 19 |
+| Tirisfal | 117 | 115 | 115 | 101 | 78 | 61 |
 | Tanaris | 116 | 112 | 77 | 92 | 111 | 5 |
-| Hyjal | 115 | 113 | 109 | 113 | 53 | 115 |
+| Hyjal | 115 | 113 | 109 | 113 | 58 | 115 |
 | Silithus | 110 | 85 | 86 | 96 | 108 | 0 |
-| Durotar | 108 | 107 | 103 | 98 | 78 | 36 |
-| Die Insel Zephras | 96 | 0 | 31 | 90 | 31 | 96 |
+| Durotar | 108 | 107 | 103 | 98 | 82 | 36 |
+| Die Insel Zephras | 96 | 0 | 31 | 90 | 38 | 96 |
 | Naxxramas | 91 | 91 | 5 | 5 | 91 | 0 |
-| Mulgore | 89 | 89 | 83 | 76 | 49 | 44 |
-| Flusslande | 87 | 87 | 84 | 87 | 26 | 87 |
+| Mulgore | 89 | 89 | 83 | 76 | 53 | 44 |
+| Flusslande | 87 | 87 | 84 | 87 | 42 | 87 |
 | Teufelswald | 80 | 80 | 46 | 71 | 78 | 4 |
 | Zul'Gurub | 80 | 80 | 49 | 66 | 80 | 0 |
-| Thunder Bluff | 76 | 76 | 64 | 66 | 72 | 5 |
+| Thunder Bluff | 76 | 76 | 64 | 66 | 73 | 5 |
 | Feralas | 72 | 72 | 64 | 49 | 54 | 23 |
-| Tausend Nadeln | 72 | 72 | 72 | 67 | 62 | 8 |
+| Tausend Nadeln | 72 | 72 | 72 | 67 | 63 | 8 |
 | Ahn'Qiraj | 71 | 71 | 71 | 71 | 71 | 0 |
-| Azshara | 69 | 69 | 67 | 65 | 54 | 23 |
-| Silberwald | 68 | 68 | 64 | 62 | 52 | 18 |
+| Azshara | 69 | 69 | 67 | 65 | 55 | 23 |
+| Silberwald | 68 | 68 | 64 | 62 | 54 | 18 |
 | Westliche Pestländer | 67 | 67 | 60 | 63 | 67 | 2 |
-| Un'Goro-Krater | 58 | 58 | 57 | 47 | 48 | 6 |
-| Winterspring | 57 | 56 | 51 | 40 | 50 | 8 |
+| Un'Goro-Krater | 58 | 58 | 57 | 47 | 51 | 6 |
+| Winterspring | 57 | 56 | 51 | 40 | 52 | 8 |
 | Desolace | 56 | 56 | 53 | 53 | 43 | 19 |
-| ohne Gebiet | 55 | 0 | 34 | 52 | 33 | 34 |
-| Marschen von Dustwallow | 53 | 53 | 52 | 52 | 47 | 7 |
+| ohne Gebiet | 55 | 0 | 34 | 52 | 36 | 34 |
+| Marschen von Dustwallow | 53 | 53 | 52 | 52 | 48 | 7 |
 | Hinterland | 53 | 53 | 48 | 33 | 37 | 20 |
 | Vorgebirge von Hillsbrad | 47 | 47 | 45 | 45 | 43 | 6 |
 | Arathihochland | 46 | 46 | 46 | 46 | 40 | 8 |
@@ -51,10 +51,10 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Sümpfe des Elends | 28 | 28 | 27 | 26 | 24 | 6 |
 | Blackrockspitze | 26 | 22 | 23 | 26 | 22 | 1 |
 | Alteracgebirge | 25 | 25 | 23 | 19 | 20 | 11 |
-| Brennende Steppe | 25 | 25 | 17 | 18 | 22 | 1 |
-| Dämmerwald | 24 | 24 | 19 | 5 | 9 | 19 |
+| Brennende Steppe | 25 | 25 | 17 | 18 | 23 | 1 |
+| Dämmerwald | 24 | 24 | 19 | 5 | 12 | 19 |
 | Arathibecken | 21 | 21 | 11 | 19 | 21 | 2 |
-| Shen'dralas | 21 | 20 | 20 | 21 | 4 | 21 |
+| Shen'dralas | 21 | 20 | 20 | 21 | 5 | 21 |
 | Warsongschlucht | 17 | 17 | 5 | 15 | 17 | 2 |
 | Darkspear-Inseln | 17 | 17 | 5 | 6 | 5 | 17 |
 | Stratholme | 16 | 14 | 15 | 15 | 16 | 0 |
@@ -111,9 +111,48 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Onyxias Hort | 1 | 1 | 0 | 1 | 1 | 0 |
 | Ruinen von Ahn'Qiraj | 1 | 1 | 1 | 1 | 1 | 0 |
 | Holderwild | 1 | 1 | 1 | 1 | 0 | 1 |
-| **Summe** | 3803 | 3375 | 3014 | 2860 | 2898 | 1125 |
+| **Summe** | 3803 | 3375 | 3014 | 2860 | 2960 | 1125 |
 
 Nicht aufgenommen: kein Starter in den Daten (91)
+
+### Handlung unklar
+
+Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg dabei ist. Geprüfte kommen nach `overrides/acts.json`.
+
+| Quest | Ziel | Symbolart | Text | gewählt | Grund |
+|---|---|---|---|---|---|
+| 1471 The Binding | 5676 Summoned Voidwalker | 0 |  | kill | Gegenstand ohne Beleg |
+| 1474 The Binding | 5677 Summoned Succubus | 0 |  | kill | Gegenstand ohne Beleg |
+| 1504 The Binding | 5676 Summoned Voidwalker | 0 |  | kill | Gegenstand ohne Beleg |
+| 1513 The Binding | 5677 Summoned Succubus | 0 |  | kill | Gegenstand ohne Beleg |
+| 1795 The Binding | 6268 Summoned Felhunter | 0 |  | kill | Gegenstand ohne Beleg |
+| 2478 Mission: Possible But Not Probable | 7307 Venture Co. Lookout | 0 |  | kill | Gegenstand ohne Beleg |
+| 2478 Mission: Possible But Not Probable | 7308 Venture Co. Patroller | 0 |  | kill | Gegenstand ohne Beleg |
+| 2478 Mission: Possible But Not Probable | 7310 Mutated Venture Co. Drone | 0 |  | kill | Gegenstand ohne Beleg |
+| 3962 It's Dangerous to Go Alone | 9376 Blazerunner | 0 |  | kill | Gegenstand ohne Beleg |
+| 5581 Portals of the Legion | 11937 Demon Portal Guardian | 0 |  | kill | Gegenstand ohne Beleg |
+| 7603 Kroshius' Infernal Core | 14467 Kroshius | 0 |  | kill | Gegenstand ohne Beleg |
+| 7631 Dreadsteed of Xoroth | 14502 Xorothian Dreadsteed | 0 |  | kill | Gegenstand ohne Beleg |
+| 8966 The Left Piece of Lord Valthalak's Amulet | 16080 Mor Grayhoof | 0 |  | kill | Gegenstand ohne Beleg |
+| 8967 The Left Piece of Lord Valthalak's Amulet | 16097 Isalien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8968 The Left Piece of Lord Valthalak's Amulet | 16101 Jarien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8968 The Left Piece of Lord Valthalak's Amulet | 16102 Sothos | 0 |  | kill | Gegenstand ohne Beleg |
+| 8969 The Left Piece of Lord Valthalak's Amulet | 16118 Kormok | 0 |  | kill | Gegenstand ohne Beleg |
+| 8989 The Right Piece of Lord Valthalak's Amulet | 16080 Mor Grayhoof | 0 |  | kill | Gegenstand ohne Beleg |
+| 8990 The Right Piece of Lord Valthalak's Amulet | 16097 Isalien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8991 The Right Piece of Lord Valthalak's Amulet | 16101 Jarien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8991 The Right Piece of Lord Valthalak's Amulet | 16102 Sothos | 0 |  | kill | Gegenstand ohne Beleg |
+| 8992 The Right Piece of Lord Valthalak's Amulet | 16118 Kormok | 0 |  | kill | Gegenstand ohne Beleg |
+| 8995 Mea Culpa, Lord Valthalak | 16042 Lord Valthalak | 0 |  | kill | Gegenstand ohne Beleg |
+| 9015 The Challenge | 16059 Theldren | 3 | kill | kill | Text und Symbol |
+| 9257 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9269 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9270 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9271 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 92959 The Dying Ancients | 248709 Sunderbark | 17 | kill | kill | Text und Symbol |
+| 95885 The Offering of Blood | 212753 Tortured Soul | 0 |  | kill | Gegenstand ohne Beleg |
+| 96821 Legging It | 266849 Ridgeshade Lurker | 17 | kill | kill | Text und Symbol |
+| 99258 Mana Mania | 276401 Nascent Pylon Protector | 0 |  | kill | Gegenstand ohne Beleg |
 
 ## Allianz
 
@@ -122,37 +161,37 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Sturmwind | 253 | 251 | 238 | 186 | 195 | 63 |
 | Ironforge | 252 | 227 | 199 | 141 | 208 | 55 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
-| Wald von Elwynn | 140 | 140 | 116 | 92 | 103 | 47 |
-| Schlingendorntal | 121 | 121 | 110 | 103 | 112 | 18 |
-| Hyjal | 120 | 119 | 114 | 120 | 56 | 120 |
+| Wald von Elwynn | 140 | 140 | 116 | 92 | 109 | 47 |
+| Schlingendorntal | 121 | 121 | 110 | 103 | 113 | 18 |
+| Hyjal | 120 | 119 | 114 | 120 | 61 | 120 |
 | Östliche Pestländer | 118 | 92 | 76 | 60 | 112 | 7 |
-| Dun Morogh | 116 | 116 | 111 | 98 | 79 | 51 |
+| Dun Morogh | 116 | 116 | 111 | 98 | 84 | 51 |
 | Tanaris | 113 | 110 | 75 | 90 | 109 | 5 |
 | Silithus | 110 | 85 | 85 | 96 | 108 | 0 |
-| Flusslande | 103 | 103 | 101 | 103 | 34 | 103 |
-| Dämmerwald | 99 | 99 | 94 | 78 | 79 | 26 |
-| Die Insel Zephras | 94 | 0 | 29 | 88 | 29 | 94 |
-| Teldrassil | 91 | 91 | 90 | 89 | 70 | 28 |
+| Flusslande | 103 | 103 | 101 | 103 | 49 | 103 |
+| Dämmerwald | 99 | 99 | 94 | 78 | 85 | 26 |
+| Die Insel Zephras | 94 | 0 | 29 | 88 | 36 | 94 |
+| Teldrassil | 91 | 91 | 90 | 89 | 73 | 28 |
 | Naxxramas | 91 | 91 | 5 | 5 | 91 | 0 |
-| Dunkelküste | 88 | 88 | 85 | 85 | 81 | 7 |
+| Dunkelküste | 88 | 88 | 85 | 85 | 84 | 7 |
 | Teufelswald | 84 | 84 | 49 | 79 | 80 | 7 |
 | Feralas | 81 | 81 | 70 | 58 | 64 | 22 |
 | Zul'Gurub | 80 | 80 | 49 | 66 | 80 | 0 |
-| Sumpfland | 72 | 72 | 69 | 71 | 53 | 32 |
+| Sumpfland | 72 | 72 | 69 | 71 | 54 | 32 |
 | Ahn'Qiraj | 71 | 71 | 71 | 71 | 71 | 0 |
 | Westliche Pestländer | 69 | 69 | 62 | 65 | 69 | 1 |
-| Azshara | 64 | 64 | 61 | 60 | 46 | 26 |
+| Azshara | 64 | 64 | 61 | 60 | 48 | 26 |
 | Winterspring | 60 | 59 | 54 | 40 | 56 | 5 |
 | Darnassus | 60 | 60 | 50 | 47 | 53 | 8 |
-| ohne Gebiet | 59 | 0 | 40 | 55 | 37 | 35 |
+| ohne Gebiet | 59 | 0 | 40 | 55 | 40 | 35 |
 | Rotkammgebirge | 58 | 57 | 51 | 45 | 45 | 18 |
-| Westfall | 57 | 57 | 56 | 55 | 47 | 18 |
+| Westfall | 57 | 57 | 56 | 55 | 48 | 18 |
 | Desolace | 57 | 57 | 54 | 55 | 44 | 18 |
 | Ashenvale | 55 | 55 | 51 | 49 | 48 | 5 |
-| Un'Goro-Krater | 55 | 55 | 54 | 47 | 48 | 3 |
+| Un'Goro-Krater | 55 | 55 | 54 | 47 | 49 | 3 |
 | Loch Modan | 54 | 54 | 52 | 51 | 45 | 12 |
 | Brachland | 47 | 47 | 45 | 40 | 40 | 5 |
-| Marschen von Dustwallow | 44 | 44 | 43 | 42 | 36 | 9 |
+| Marschen von Dustwallow | 44 | 44 | 43 | 42 | 37 | 9 |
 | Tausend Nadeln | 42 | 42 | 42 | 38 | 40 | 2 |
 | Sengende Schlucht | 41 | 40 | 40 | 33 | 37 | 1 |
 | Verwüstete Lande | 40 | 40 | 40 | 33 | 33 | 12 |
@@ -161,9 +200,9 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Arathihochland | 37 | 37 | 37 | 36 | 31 | 11 |
 | Hinterland | 37 | 37 | 32 | 17 | 20 | 20 |
 | Moonglade | 36 | 36 | 24 | 24 | 32 | 8 |
-| Brennende Steppe | 34 | 34 | 26 | 27 | 29 | 1 |
+| Brennende Steppe | 34 | 34 | 26 | 27 | 30 | 1 |
 | Düsterbruch | 32 | 29 | 23 | 30 | 30 | 1 |
-| Alteractal | 32 | 30 | 22 | 19 | 30 | 0 |
+| Alteractal | 32 | 30 | 22 | 19 | 31 | 0 |
 | Steinkrallengebirge | 28 | 28 | 27 | 26 | 24 | 4 |
 | Blackrocktiefen | 26 | 26 | 26 | 24 | 24 | 1 |
 | Blackrockspitze | 25 | 21 | 22 | 25 | 22 | 0 |
@@ -172,7 +211,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Warsongschlucht | 22 | 22 | 5 | 15 | 22 | 2 |
 | Vorgebirge von Hillsbrad | 21 | 21 | 20 | 18 | 18 | 4 |
 | Arathibecken | 21 | 21 | 11 | 19 | 21 | 2 |
-| Shen'dralas | 21 | 20 | 20 | 21 | 4 | 21 |
+| Shen'dralas | 21 | 20 | 20 | 21 | 5 | 21 |
 | Uldaman | 19 | 19 | 18 | 18 | 18 | 0 |
 | Nordhaintal | 18 | 18 | 18 | 18 | 15 | 6 |
 | Shadowglen | 16 | 15 | 16 | 15 | 15 | 2 |
@@ -188,7 +227,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Feste Krol'dok | 8 | 8 | 7 | 4 | 3 | 8 |
 | Versunkener Tempel | 7 | 7 | 6 | 7 | 7 | 0 |
 | Geschmolzener Kern | 7 | 7 | 6 | 2 | 7 | 0 |
-| Dalaran | 7 | 7 | 6 | 2 | 1 | 7 |
+| Dalaran | 7 | 7 | 6 | 2 | 2 | 7 |
 | Durotar | 6 | 6 | 6 | 5 | 5 | 3 |
 | Das Verlies | 6 | 6 | 6 | 6 | 6 | 0 |
 | Die Todesminen | 6 | 6 | 6 | 5 | 5 | 1 |
@@ -202,7 +241,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Dalaran | 4 | 4 | 4 | 4 | 3 | 4 |
 | Rut'theran | 4 | 4 | 4 | 4 | 4 | 0 |
 | Der Kral von Razorfen | 4 | 4 | 4 | 4 | 4 | 0 |
-| Die Halle der Thanen | 4 | 4 | 4 | 0 | 0 | 4 |
+| Die Halle der Thanen | 4 | 4 | 4 | 0 | 1 | 4 |
 | Booty Bay | 3 | 3 | 3 | 1 | 0 | 3 |
 | Ruinen von Lordaeron | 3 | 2 | 3 | 0 | 2 | 3 |
 | Das Scharlachrote Kloster | 3 | 3 | 3 | 2 | 2 | 1 |
@@ -213,7 +252,7 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Abtei von Nordhain | 2 | 1 | 2 | 1 | 2 | 1 |
 | Aerie Peak | 2 | 2 | 2 | 2 | 0 | 2 |
 | Thunder Bluff | 2 | 2 | 2 | 1 | 2 | 0 |
-| Die Tiefenbahn | 2 | 2 | 2 | 2 | 1 | 0 |
+| Die Tiefenbahn | 2 | 2 | 2 | 2 | 2 | 0 |
 | Nighthaven | 2 | 2 | 2 | 2 | 2 | 2 |
 | Pechschwingenhort | 2 | 2 | 2 | 2 | 2 | 0 |
 | Die Schlägergrube | 2 | 0 | 2 | 2 | 2 | 2 |
@@ -231,7 +270,42 @@ Nicht aufgenommen: kein Starter in den Daten (91)
 | Onyxias Hort | 1 | 1 | 0 | 1 | 1 | 0 |
 | Ruinen von Ahn'Qiraj | 1 | 1 | 1 | 1 | 1 | 0 |
 | Dalaran | 1 | 1 | 0 | 0 | 0 | 1 |
-| Holderwild | 1 | 1 | 1 | 1 | 0 | 1 |
-| **Summe** | 4110 | 3684 | 3316 | 3161 | 3178 | 1223 |
+| Holderwild | 1 | 1 | 1 | 1 | 1 | 1 |
+| **Summe** | 4110 | 3684 | 3316 | 3161 | 3245 | 1223 |
 
 Nicht aufgenommen: kein Starter in den Daten (90)
+
+### Handlung unklar
+
+Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg dabei ist. Geprüfte kommen nach `overrides/acts.json`.
+
+| Quest | Ziel | Symbolart | Text | gewählt | Grund |
+|---|---|---|---|---|---|
+| 1689 The Binding | 5676 Summoned Voidwalker | 0 |  | kill | Gegenstand ohne Beleg |
+| 1739 The Binding | 5677 Summoned Succubus | 0 |  | kill | Gegenstand ohne Beleg |
+| 1783 The Tome of Divinity | 6177 Narm Faulk | 0 |  | useitem | Gegenstand ohne Beleg |
+| 1786 The Tome of Divinity | 6172 Henze Faulk | 0 |  | useitem | Gegenstand ohne Beleg |
+| 1795 The Binding | 6268 Summoned Felhunter | 0 |  | kill | Gegenstand ohne Beleg |
+| 3962 It's Dangerous to Go Alone | 9376 Blazerunner | 0 |  | kill | Gegenstand ohne Beleg |
+| 7603 Kroshius' Infernal Core | 14467 Kroshius | 0 |  | kill | Gegenstand ohne Beleg |
+| 7631 Dreadsteed of Xoroth | 14502 Xorothian Dreadsteed | 0 |  | kill | Gegenstand ohne Beleg |
+| 8966 The Left Piece of Lord Valthalak's Amulet | 16080 Mor Grayhoof | 0 |  | kill | Gegenstand ohne Beleg |
+| 8967 The Left Piece of Lord Valthalak's Amulet | 16097 Isalien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8968 The Left Piece of Lord Valthalak's Amulet | 16101 Jarien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8968 The Left Piece of Lord Valthalak's Amulet | 16102 Sothos | 0 |  | kill | Gegenstand ohne Beleg |
+| 8969 The Left Piece of Lord Valthalak's Amulet | 16118 Kormok | 0 |  | kill | Gegenstand ohne Beleg |
+| 8989 The Right Piece of Lord Valthalak's Amulet | 16080 Mor Grayhoof | 0 |  | kill | Gegenstand ohne Beleg |
+| 8990 The Right Piece of Lord Valthalak's Amulet | 16097 Isalien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8991 The Right Piece of Lord Valthalak's Amulet | 16101 Jarien | 0 |  | kill | Gegenstand ohne Beleg |
+| 8991 The Right Piece of Lord Valthalak's Amulet | 16102 Sothos | 0 |  | kill | Gegenstand ohne Beleg |
+| 8992 The Right Piece of Lord Valthalak's Amulet | 16118 Kormok | 0 |  | kill | Gegenstand ohne Beleg |
+| 8995 Mea Culpa, Lord Valthalak | 16042 Lord Valthalak | 0 |  | kill | Gegenstand ohne Beleg |
+| 9015 The Challenge | 16059 Theldren | 3 | kill | kill | Text und Symbol |
+| 9257 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9269 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9270 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 9271 Atiesh, Greatstaff of the Guardian | 16387 Atiesh | 0 |  | kill | Gegenstand ohne Beleg |
+| 86585 Banner of the Fallen | 269185 Headsplitter | 0 |  | kill | Gegenstand ohne Beleg |
+| 92959 The Dying Ancients | 248709 Sunderbark | 17 | kill | kill | Text und Symbol |
+| 95885 The Offering of Blood | 212753 Tortured Soul | 0 |  | kill | Gegenstand ohne Beleg |
+| 99258 Mana Mania | 276401 Nascent Pylon Protector | 0 |  | kill | Gegenstand ohne Beleg |

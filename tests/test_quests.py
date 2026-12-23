@@ -75,6 +75,89 @@ class FactionTest(unittest.TestCase):
         self.assertFalse(quests.ALLIANCE & orc or quests.ALLIANCE & skyborne_horde)
 
 
+class TextTest(unittest.TestCase):
+    def test_count_right_before_the_name(self):
+        text = ["Slay 8 Dalaran Wizards and 6 Dalaran Watchers for Shadow Priest Allister in the Sepulcher."]
+        self.assertEqual(quests.count_in_text("Dalaran Wizard", text), 8)
+        self.assertEqual(quests.count_in_text("Dalaran Watcher", text), 6)
+        self.assertIsNone(quests.count_in_text("Shadow Priest Allister", text))
+        self.assertEqual(quests.count_in_text("Shadowhorn Stag", ["Kill 6 Shadowhorn Stag and 6 Ashenvale Bear and"]), 6)
+        self.assertEqual(quests.count_in_text("Dark Iron Spy", ["Slay 10 Dark Iron Spies in Dun Morogh."]), 10)
+        self.assertEqual(quests.count_in_text("Ice Claw Bear", ["Use the Taming Rod to tame an Ice Claw Bear."]), 1)
+        self.assertEqual(quests.count_in_text("Hillsbrad Councilman", ["and 5 Hillsbrad Councilmen."]), 5)
+
+    def test_count_of_a_longer_name_is_not_taken(self):
+        text = ["Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds."]
+        names = ["Plaguehound", "Plaguehound Runt", "Frenzied Plaguehound"]
+        self.assertEqual([quests.count_in_text(n, text, names) for n in names], [5, 20, 5])
+
+    def test_what_the_text_says_about_a_target(self):
+        kill = ["Kill Magistrate Burnside and 5 Hillsbrad Councilmen.  Destroy the Hillsbrad Proclamation."]
+        self.assertEqual(quests.act_in_text("Magistrate Burnside", kill), "kill")
+        self.assertEqual(quests.act_in_text("Hillsbrad Councilman", kill), "kill")
+        self.assertEqual(quests.act_in_text("Lazy Peon", ["Use the Foreman's Blackjack on Lazy Peons when they sleep."]),
+                         "useitem")
+        self.assertEqual(quests.act_in_text("Morbent Fel", ["Use Morbent's Bane on Morbent Fel, kill Morbent Fel, then"]),
+                         "kill")
+        self.assertIsNone(quests.act_in_text("Isalien", ["Use the Brazier to summon forth the spirit of Isalien and slay her."]))
+        self.assertEqual(quests.act_in_text("Katherine the Pure", ["Speak with Katherine the Pure."]), "talk")
+        self.assertIsNone(quests.act_in_text("Fillion Flamebreeze", ["Keep searching.  Find Fillion Flamebreeze."]))
+
+
+class FakeDB(object):
+    names = {}
+    xp = {}
+
+    def __init__(self, quest, npcs, items=()):
+        self.quests, self.npcs, self.objects = {1: quest}, npcs, {}
+        self.items = dict(items)
+
+
+def npc(name, friendly=None, level=5):
+    return {"name": name, "minLevel": level, "maxLevel": level, "friendlyToFaction": friendly, "spawns": {14: [[10, 10]]}}
+
+
+class ActTest(unittest.TestCase):
+    """Acts without vmangos: icon, text, item of the quest giver, faction, overrides."""
+
+    def act(self, name, friendly, icon, text, item=None, acts=(), qid=1):
+        quest = {"name": "Q", "questLevel": 5, "startedBy": [[9]], "finishedBy": [[9]], "objectivesText": [text],
+                 "objectives": [[[7, None, icon]]], "sourceItemId": item}
+        db = FakeDB(quest, {7: npc(name, friendly), 9: npc("Giver", "H")}, {50: {"name": "Rod", "class": 12}})
+        b = quests.FactionBuilder(db, None, FakeWorld(), {}, "H", (), acts).build()
+        o = b.quests[1]["o"][0]
+        return o.get("a", {"kill": "kill", "use": "use"}[o["t"]]), o.get("u"), b
+
+    def test_neutral_creatures_are_killed(self):
+        self.assertEqual(self.act("Dalaran Wizard", "AH", 0, "Slay 8 Dalaran Wizards.")[0], "kill")
+        self.assertEqual(self.act("Plainstrider", "AH", 0, "Bring back beaks.")[0], "kill")
+
+    def test_own_faction_to_fight(self):
+        self.assertEqual(self.act("Calvin Montague", "H", 0, "Defeat Calvin Montague in Deathknell.")[0], "kill")
+
+    def test_icons(self):
+        self.assertEqual(self.act("Beaten Corpse", "H", 5, "Find Mankrik's wife.")[0], "talk")
+        self.assertEqual(self.act("Aged Kodo", "AH", 17, "Bring five Tamed Kodos.", 50)[:2], ("useitem", 50))
+        self.assertEqual(self.act("Grunt Kor'ja", "H", 17, "Find Grunt Kor'ja and heal her wounds.")[0], "talk")
+        self.assertEqual(self.act("[DNT] Kill Credit", None, 3, "Look around.")[0], "explore")
+
+    def test_text_against_icon_is_reported(self):
+        act, _, b = self.act("Ridgeshade Lurker", None, 17, "Kill 6 Ridgeshade Lurkers.")
+        self.assertEqual(act, "kill")
+        self.assertEqual([(u[1], u[6]) for u in b.unsure], [(7, "Text und Symbol")])
+
+    def test_override(self):
+        acts = [{"quest": 1, "target": 7, "act": "useitem", "item": 50, "why": "read"}]
+        act, item, b = self.act("Restless Soul", "AH", 0, "Free 15 Restless Souls.", 50, acts)
+        self.assertEqual((act, item), ("useitem", 50))
+        self.assertEqual(b.unsure, [])
+        self.assertIn(50, b.items)
+
+    def test_small_yields_never_become_zero(self):
+        _, _, b = self.act("X", None, 0, "Slay X.")
+        self.assertEqual(b._yields({"n1": 0.00021, "n2": 0.4804, "n3": None}), {"n1": 0.00021, "n2": 0.48})
+
+
 class DungeonFileTest(unittest.TestCase):
     def test_read_dungeons(self):
         text = ('local dungeons = {\n'

@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-from . import fetch
+from . import fetch, quests as questlib
 
 ROOT = fetch.ROOT
 DATA = os.path.join(ROOT, "data")
@@ -68,6 +68,14 @@ def _check_file(rep, name, data):
             places_ok(where, o.get("p", ()))
             if "id" in o:
                 ref_ok(where, o["id"][0], o["id"][1])
+            if "a" in o and o["a"] not in questlib.ACTS:
+                rep.error("%s: %s has the unknown act %r" % (name, where, o["a"]))
+            if (o.get("a") == "useitem") != ("u" in o):
+                rep.error("%s: %s: act useitem and the item to use do not come together" % (name, where))
+            if "u" in o:
+                ref_ok(where, "i", o["u"])
+            if any(v == 0 for v in (o.get("y") or {}).values()):
+                rep.error("%s: %s has a drop chance of 0 (missing is unknown, a small one keeps its digits)" % (name, where))
     for f in doc["travel"].get("flight", ()):
         ref_ok("flight point", "n", f[1])
         places_ok("flight point", [f[2]])

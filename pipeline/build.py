@@ -77,6 +77,17 @@ def apply_overrides(builder, over):
                 q[f] = v
 
 
+def load_acts():
+    """overrides/acts.json: [{"quest", "target" (creature or object id), "act", "item" (optional), "why"}], what the player does
+    for an objective, read by hand where the sources say nothing or something wrong."""
+    acts = load_overrides("acts", list)
+    for e in acts:
+        if not (isinstance(e.get("quest"), int) and isinstance(e.get("target"), int) and e.get("act") in questlib.ACTS
+                and e.get("why")):
+            raise SystemExit("overrides/acts.json: wrong entry %r" % (e,))
+    return acts
+
+
 def zone_table(world, builder):
     used = set(p["z"] for p in builder.places.items)
     for q in builder.quests.values():
@@ -142,6 +153,14 @@ def report(world, results):
         if reasons:
             lines.append("Nicht aufgenommen: " + ", ".join("%s (%d)" % (k, v) for k, v in sorted(reasons.items())))
             lines.append("")
+        lines += ["### Handlung unklar", "",
+                  "Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg dabei ist. Geprüfte kommen nach "
+                  "`overrides/acts.json`.", "",
+                  "| Quest | Ziel | Symbolart | Text | gewählt | Grund |", "|---|---|---|---|---|---|"]
+        for qid, ident, name, icon, text, act, why in sorted(set(builder.unsure)):
+            lines.append("| %d %s | %d %s | %d | %s | %s | %s |" % (
+                qid, builder.quests[qid]["n"] if qid in builder.quests else "", ident, name, icon, text, act, why))
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -165,11 +184,12 @@ def build(build_id=None, offline=False, qdb_tag=None, out_dir=None):
     nodes = world.flight_nodes()
     paths = world.flight_paths(nodes)
     over = load_overrides("quests")
+    acts = load_acts()
 
     os.makedirs(out_dir, exist_ok=True)
     results, files = [], {}
     for faction, name in FILES:
-        b = questlib.FactionBuilder(qdb, vm, world, dungeons, faction, events).build()
+        b = questlib.FactionBuilder(qdb, vm, world, dungeons, faction, events, acts).build()
         apply_overrides(b, over)
         travel = b.travel(nodes, paths)
         head = [("schema", SCHEMA), ("game", build_id), ("faction", faction), ("travel", travel)]

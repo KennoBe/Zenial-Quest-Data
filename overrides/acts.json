@@ -1,0 +1,17 @@
+[
+ {"quest": 2078, "target": 6669, "act": "talk", "why": "\"Find Gelkak's First Mate ... and lead it back to Gelkak\": Eskorte, kein Gegner"},
+ {"quest": 3520, "target": 8612, "act": "useitem", "item": 10699, "why": "\"Capture the spirits of 3 screechers\": der Geist kommt erst durch Yeh'kinya's Bramble"},
+ {"quest": 5282, "target": 11122, "act": "useitem", "item": 13289, "why": "\"Use Egan's Blaster on the ghostly and spectral citizens\""},
+ {"quest": 6041, "target": 12247, "act": "useitem", "item": 15736, "why": "\"Destroy 8 Scourge Structures by using Smokey's Special Compound\""},
+ {"quest": 6681, "target": 13936, "act": "explore", "why": "\"Take the Seal ... to Fahrad at Ravenholdt Manor\": Marke für den Ort"},
+ {"quest": 8945, "target": 16031, "act": "talk", "why": "\"rescue Ysida Harmon from Baron Rivendare\""},
+ {"quest": 91770, "target": 248366, "act": "talk", "why": "\"Apply the poultice to Fraxinus\""},
+ {"quest": 92015, "target": 249746, "act": "use", "why": "\"Make skunks leave the area ... without killing them\""},
+ {"quest": 92329, "target": 251488, "act": "explore", "why": "\"Walk to the ridge ... draw the chimaera Ghansurok in range\""},
+ {"quest": 92434, "target": 269127, "act": "talk", "why": "\"Find a way into Dalaran\": der Schlüssel wird nicht am Ziel benutzt"},
+ {"quest": 92528, "target": 254128, "act": "use", "why": "ein Kleiderschrank"},
+ {"quest": 92643, "target": 253372, "act": "use", "why": "ein toter Kultist"},
+ {"quest": 92693, "target": 252863, "act": "kill", "why": "\"confront the bandit leader\""},
+ {"quest": 93927, "target": 256966, "act": "talk", "why": "kein Kampf: \"Collect the note ... and read it\""},
+ {"quest": 96674, "target": 265962, "act": "use", "why": "\"Capture and return 6 Escaped Sheep\""}
+]

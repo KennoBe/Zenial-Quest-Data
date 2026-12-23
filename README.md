@@ -80,6 +80,13 @@ Objectives: `{"t": type, "id": [kind, id], "c": count, "p": [places], "y": {sour
 Types: `kill`, `use` (use a quest item on the creature), `object`, `item`, `explore`, `rep`, `spell`, `hint` (extra map marks QuestieDB gives for objectives it has no spawns for; `i` is the objective index).
 `c` is missing when no source has the count; the addon reads the real count from the game once the quest is in the log. A yield is the expected number of items per kill or per opened object, from vmangos loot tables; `null` when the chance is unknown. Friendly NPCs (`v`) have a yield of 1000.
 
+What the player does and how sure a chance is (only where it says more than the type):
+
+- `a`: `kill`, `collect`, `useitem`, `use`, `talk` or `explore`; `u`: the item to use for it. Decided per objective from an entry of `overrides/acts.json`, the English objective text, QuestieDB's icon, the spell the quest asks for, and a usable item for somebody of the own faction, in this order. Where the sources disagree or say nothing, the objective is listed in `report.md`.
+- `m`: 1 when the creature only counts (a hidden credit marker): its name says nothing.
+- `ye`: 1 when the yields are a guess (the item comes out of a container).
+- `ch`: `{source: chance}` where the chance of at least one item is not the yield, because several come at once.
+
 ### npcs, objects, items, zones
 
 - npc: `n`, `de`, `sub` title, `lv` [min, max], `el` rank, `f` friendly to (`A`, `H`, `AH`), `fl` npc flags
@@ -90,6 +97,7 @@ Types: `kill`, `use` (use a quest item on the creature), `object`, `item`, `expl
 
 - `overrides/quests.json`: `{"<quest id>": {field: value}}` merged over the built quest; `null` removes a field.
 - `overrides/exclude.json`: `[quest ids]` that are not in the game.
+- `overrides/acts.json`: `[{"quest", "target", "act", "item", "why"}]`, what the player does for an objective where no source has it right; `target` is the creature or object id.
 
 ## Run it locally
 

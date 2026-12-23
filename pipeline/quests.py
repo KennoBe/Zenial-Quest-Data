@@ -5,6 +5,7 @@ spawns in three camps gives three places, and an objective that several creature
 that combine them. Everything is given in zone percent (for the map) and world yards (for distances).
 """
 import math
+import re
 
 HORDE = 2 | 16 | 32 | 128 | 8589934592
 ALLIANCE = 1 | 4 | 8 | 64 | 4294967296
@@ -34,6 +35,77 @@ CLUSTER_RADIUS = 110.0          # yards: spawns this close to a seed belong to i
 MAX_PLACES = 4                  # clusters kept per objective
 MAX_NPC_PLACES = 3              # spawn points kept for a starter or finisher
 NPC_PLACE_GAP = 60.0            # yards between kept points of one starter or finisher
+
+# ---------------------------------------------------------------- what the player does for an objective (field `a`)
+# QuestieDB's icon of an objective (third value of an entry, Questie.lua ICON_TYPE_*); 0 or nothing = no statement.
+ICON_SLAY, ICON_EVENT, ICON_TALK, ICON_INTERACT = 1, 3, 5, 17
+SPELL_OPENING = 3366            # opening something with a key or by hand: the object is clicked, not the item used on it
+ITEM_CLASS_QUEST = 12
+ACTS = ("kill", "collect", "useitem", "use", "talk", "explore")
+TRIGGER_USE = (0, 5)            # item_template.spelltrigger: on use, on use without delay
+# What the objective text says about a target: the last of these words before its name, in the same sentence. A word of
+# TEXT_NOTHING in between ends the evidence ("find X", "return to X").
+TEXT_ACTS = (
+    ("kill", r"kill(?:ed|ing)?|slay|slain|defeat(?:ed)?|destroy(?:ed)?|eliminate|exterminate|dispatch|subdue|beat|assassinate|murder|vanquish"),
+    ("talk", r"speak|talk"),
+    ("useitem", r"use|using|place|feed|tame|capture"),
+)
+TEXT_NOTHING = (r"find|bring|return|report|gather|collect|recover|retrieve|deliver|free|rescue|save|heal|escort|take|get|obtain|"
+                r"travel|venture|meet|listen|locate|acquire")
+TEXT_VERBS = re.compile(r"\b(?:%s|(?P<nothing>%s))\b" % (
+    "|".join("(?P<%s>%s)" % (act, words) for act, words in TEXT_ACTS), TEXT_NOTHING), re.IGNORECASE)
+NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15, "twenty": 20}
+TEXT_KILL = re.compile(r"\b(?:%s)\b" % TEXT_ACTS[0][1], re.IGNORECASE)
+MARKER = re.compile(r"<TXT>|\[?DNT\b|Trigger |(?:.*\s)?Credit(?: Marker)?$")     # hidden creatures that only count
+
+
+def name_pattern(name):
+    """Regular expression for the name in a text, any word of it also in the plural."""
+    forms = []
+    for w in (re.escape(w) for w in name.split()):
+        stem = w[:-1] if w.endswith(("y", "f")) else w[:-2] if w.endswith("fe") else w
+        forms.append("(?:%s(?:e?s)?|%s(?:ies|ves))" % (w, stem) if not w.endswith("man") else w[:-2] + "[ae]n")
+    return r"\s+".join(forms)
+
+
+def act_in_text(name, texts):
+    """"kill", "talk" or "useitem" when the objective text says it about `name`, else None. Killing wins over the other
+    two: "Use Morbent's Bane on Morbent Fel, kill Morbent Fel"."""
+    if not name:
+        return None
+    found = set()
+    for sentence in re.split(r"[.!?](?:\s|$)", "  ".join(texts)):
+        for m in re.finditer(r"\b%s(?!\w)" % name_pattern(name), sentence, re.IGNORECASE):
+            last = None
+            for last in TEXT_VERBS.finditer(sentence[:m.start()]):
+                pass
+            if last and last.lastgroup != "nothing":
+                found.add(last.lastgroup)
+    if "kill" in found:
+        return "kill"
+    if "useitem" in found and TEXT_KILL.search(" ".join(texts)):
+        return None                                      # "use the brazier to summon Isalien and slay her"
+    return found.pop() if len(found) == 1 else None
+
+
+def count_in_text(name, texts, others=()):
+    """How many of `name` the objective text asks for ("Slay 8 Dalaran Wizards and 8 Dalaran Watchers"), None when it does not
+    say it right before the name. The plural may stand on any word of the name ("Shards of Myzrael"). others: names of the
+    other targets, so that "20 Plaguehound Runts" is not taken for Plaguehounds."""
+    if not name:
+        return None
+    text = " ".join(texts)
+    longer = any(o != name and o.startswith(name) for o in others)
+    for m in re.finditer(r"\b(\d+|%s)\s+(?:of\s+(?:the|his|her|their)\s+)?%s(?!\w)" % (
+            "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)), name_pattern(name)), text, re.IGNORECASE):
+        if longer and re.match(r"-|\s+[A-Z]", text[m.end():]):
+            continue
+        word = m.group(1).lower()
+        n = NUMBER_WORDS[word] if word in NUMBER_WORDS else int(word)
+        if n > 0:
+            return n
+    return None
 
 
 def _list(v, n):
@@ -180,11 +252,14 @@ class Places(object):
 
 
 class FactionBuilder(object):
-    def __init__(self, qdb, vm, world, dungeons, faction, events=()):
+    def __init__(self, qdb, vm, world, dungeons, faction, events=(), acts=()):
         self.q, self.vm, self.w = qdb, vm, world
         self.faction = faction
         self.mask = FACTIONS[faction]
         self.events = set(events)
+        self.acts = {(e["quest"], e["target"]): e for e in acts}     # overrides/acts.json
+        self.chances = {}                                              # (source, item) -> chance of at least one
+        self.unsure = []                                               # objectives whose act the sources do not settle
         self.places = Places(world, dungeons)
         self.npcs, self.objects, self.items = {}, {}, {}
         self.quests = {}
@@ -216,15 +291,17 @@ class FactionBuilder(object):
         return [r for r in rows if r["pm"] == top]
 
     def _loot_yield(self, table, entry, item, depth=0):
+        """(expected number of the item, chance that at least one is there)."""
         if depth > 3 or self.vm is None:
-            return 0.0
+            return 0.0, 0.0
         rows = self._loot_rows(table, entry)
-        total = 0.0
+        total, none = 0.0, 1.0
         for r in rows:
             chance = abs(r["c"])
             if r["mn"] < 0:
-                inner = self._loot_yield("reference_loot_template", -r["mn"], item, depth + 1)
+                inner, some = self._loot_yield("reference_loot_template", -r["mn"], item, depth + 1)
                 total += (chance or 100.0) / 100.0 * inner * max(1, r["mx"])
+                none *= (1.0 - min(1.0, (chance or 100.0) / 100.0 * some)) ** max(1, r["mx"])
             elif r["item"] == item:
                 if chance == 0 and r["g"]:
                     grp = [x for x in rows if x["g"] == r["g"] and x["mn"] >= 0]
@@ -232,14 +309,20 @@ class FactionBuilder(object):
                     zero = sum(1 for x in grp if x["c"] == 0)
                     chance = max(0.0, 100.0 - fixed) / max(1, zero)
                 total += chance / 100.0 * (r["mn"] + max(r["mn"], r["mx"])) / 2.0
-        return total
+                none *= 1.0 - min(1.0, chance / 100.0)
+        return total, 1.0 - none
+
+    def _keep_chance(self, key, item, got):
+        self.chances[(key, item)] = got[1]
+        return got[0]
 
     def npc_yield(self, nid, item):
         if self.vm is None:
             return 0.0
         row = self.vm.execute("select loot_id from creature_template where entry=? order by patch desc limit 1",
                               (nid,)).fetchone()
-        return self._loot_yield("creature_loot_template", row[0] if row and row[0] else nid, item)
+        return self._keep_chance("n%d" % nid, item,
+                                 self._loot_yield("creature_loot_template", row[0] if row and row[0] else nid, item))
 
     def object_yield(self, oid, item):
         if self.vm is None:
@@ -248,7 +331,7 @@ class FactionBuilder(object):
                               "limit 1", (oid,)).fetchone()
         if not row or row["type"] != 3:
             return 0.0
-        return self._loot_yield("gameobject_loot_template", row["data1"], item)
+        return self._keep_chance("o%d" % oid, item, self._loot_yield("gameobject_loot_template", row["data1"], item))
 
     def level_of(self, key):
         if key[0] != "n":
@@ -262,6 +345,87 @@ class FactionBuilder(object):
         if hi - lo > LEVEL_SPREAD_SCALED:
             return float(lo), elite      # a creature that scales with the player (e.g. 16-60): its own low end
         return (lo + hi) / 2.0, elite
+
+    # ------------------------------------------------------------------ what the player does
+    def _use_items(self, rec, vm):
+        """Items of the quest that are there to be used: [(item, [spells])]; the spells are None when only QuestieDB knows
+        the item (new in Forever: a quest item the quest giver hands out)."""
+        ids = [rec.get("sourceItemId")]
+        ids += _ids(rec.get("requiredSourceItems"))
+        if vm is not None:
+            ids += [vm["SrcItemId"]] + [vm["ReqSourceId%d" % i] for i in range(1, 5)]
+        out = []
+        for iid in dict.fromkeys(i for i in ids if i):
+            row = None
+            if self.vm is not None:
+                row = self.vm.execute("select * from item_template where entry=? order by patch desc limit 1", (iid,)).fetchone()
+            if row is None:
+                if iid == rec.get("sourceItemId") and (self.q.items.get(iid) or {}).get("class") == ITEM_CLASS_QUEST:
+                    out.append((iid, None))
+                continue
+            spells = [row["spellid_%d" % i] for i in range(1, 6)
+                      if row["spellid_%d" % i] and row["spelltrigger_%d" % i] in TRIGGER_USE]
+            if any(s != SPELL_OPENING for s in spells):
+                out.append((iid, spells))
+        return out
+
+    @staticmethod
+    def _the_item(items, cast, sure):
+        """The one item used for an objective: the one that casts its spell, else the only one of the quest. sure: only an
+        item whose spell is known."""
+        hit = [i for i, spells in items if cast and spells and cast in spells]
+        if hit:
+            return hit[0]
+        if sure:
+            items = [e for e in items if e[1] is not None]
+        return items[0][0] if len(items) == 1 else 0
+
+    def _act(self, qid, kind, ident, name, icon, items, cast, texts):
+        """(act, item) of a creature or object objective. No source is right alone, so the order of the evidence is: an entry of
+        overrides/acts.json, what the text says about this target, QuestieDB's icon, the spell the quest asks for at this
+        target, an item to use on somebody of the own faction, the default of the kind. Where the sources disagree or say
+        nothing although there is an item to use, the objective is listed in the report (self.unsure)."""
+        if (qid, ident) in self.acts:
+            entry = self.acts[(qid, ident)]
+            return entry["act"], entry.get("item") or 0
+        text = act_in_text(name, texts)
+        if kind == "o":
+            item = self._the_item(items, cast, text != "useitem" and icon not in (ICON_EVENT, ICON_INTERACT))
+            return ("useitem", item) if item else ("use", 0)
+        item = self._the_item(items, cast, False)
+        if text == "useitem" and (not item or name == (self.q.items.get(item) or {}).get("name")):
+            text = None
+        shown = {ICON_SLAY: "kill", ICON_TALK: "talk"}.get(icon)
+        if icon in (ICON_EVENT, ICON_INTERACT):
+            shown = "useitem" if item else "explore" if MARKER.match(name) else "talk"
+        why = None
+        if text and shown and text != shown:
+            why = "Text und Symbol"
+        elif not text and not shown and items and not cast:
+            why = "Gegenstand ohne Beleg"
+        if text or shown:
+            act = text or shown
+        elif cast:
+            act = "useitem" if item else "use"
+        elif (self.q.npcs.get(ident) or {}).get("friendlyToFaction") == self.faction and self._the_item(items, 0, True):
+            act = "useitem"
+        else:
+            act = "explore" if MARKER.match(name) else "kill"
+        if why:
+            self.unsure.append((qid, ident, name, icon, text or "", act, why))
+        return act, item if act == "useitem" else 0
+
+    DEFAULT_ACT = {"kill": "kill", "use": "use", "object": "use", "explore": "explore"}
+
+    def _set_act(self, o, act):
+        """Writes the fields `a` (act), `u` (item to use) and `m` only where they say more than the type of the objective."""
+        if act[0] != self.DEFAULT_ACT[o["t"]]:
+            o["a"] = act[0]
+        if o["t"] in ("kill", "use") and MARKER.match((self.q.npcs.get(o["id"][1]) or {}).get("name") or ""):
+            o["m"] = 1                                   # the target only counts, its name says nothing
+        if act[1]:
+            o["u"] = act[1]
+            self.ref_item(act[1])
 
     def friendly(self, nid):
         rec = self.q.npcs.get(nid) or {}
@@ -377,6 +541,8 @@ class FactionBuilder(object):
             self.ref_item(iid)
             srcs, yields = self._item_sources(iid)
             st.append(["i", iid, self.places.cluster(srcs, self.level_of), self._yields(yields)])
+            if self._from_container(iid):
+                st[-1].append(1)                         # the yields are estimated
         if not st:
             return "kein Starter in den Daten"
         out["s"] = st
@@ -439,9 +605,15 @@ class FactionBuilder(object):
         return k
 
     def _yields(self, yields):
-        return {k: round(v, 3) for k, v in sorted(yields.items()) if v is not None}
+        # three digits, but a real small chance never becomes 0
+        return {k: round(v, 3) or float("%.2g" % v) for k, v in sorted(yields.items()) if v is not None}
 
-    def _item_sources(self, iid, depth=0):
+    def _from_container(self, iid):
+        """The item has no source of its own: its yields are those of the container it comes out of, halved (a guess)."""
+        rec = self.q.items.get(iid) or {}
+        return bool(rec.get("itemDrops")) and not self._item_sources(iid, 0, False)[0]
+
+    def _item_sources(self, iid, depth=0, containers=True):
         rec = self.q.items.get(iid)
         if not rec or depth > 1:
             return [], {}
@@ -473,7 +645,7 @@ class FactionBuilder(object):
                 self.ref_npc(nid)
                 yields["v%d" % nid] = 1000.0
                 srcs.append(("v%d" % nid, npc["spawns"]))
-        if not srcs:
+        if not srcs and containers:
             for cid in _ids(rec.get("itemDrops")):         # comes out of a container item
                 s2, y2 = self._item_sources(cid, depth + 1)
                 srcs += s2
@@ -496,7 +668,15 @@ class FactionBuilder(object):
         out = []
         counts = {}
         cast = False
+        casts = {}
         src_item = 0
+        items = self._use_items(rec, vm)
+        texts = [t for t in rec.get("objectivesText") or () if isinstance(t, str)]
+
+        def name_of(nid):
+            return (self.q.npcs.get(nid) or {}).get("name") or ""
+
+        names = [name_of(e[0]) for e in obj[0] or () if e and isinstance(e[0], int)]
         if vm is not None:
             src_item = vm["SrcItemId"]
             cast = any(vm["ReqSpellCast%d" % i] for i in range(1, 5))
@@ -504,6 +684,7 @@ class FactionBuilder(object):
                 t, c = vm["ReqCreatureOrGOId%d" % i], vm["ReqCreatureOrGOCount%d" % i]
                 if t:
                     counts[("n" if t > 0 else "o") + str(abs(t))] = c
+                    casts[("n" if t > 0 else "o") + str(abs(t))] = vm["ReqSpellCast%d" % i]
                 t, c = vm["ReqItemId%d" % i], vm["ReqItemCount%d" % i]
                 if t:
                     counts["i%d" % t] = c
@@ -521,14 +702,16 @@ class FactionBuilder(object):
                  "p": self.places.cluster(srcs, target_level)}
             if base:
                 self.ref_npc(base)
-            c = counts.get("n%d" % (base or 0))
+            c = counts.get("n%d" % (base or 0)) or count_in_text(name_of(base or ids[0]), texts, names)
             if c:
                 o["c"] = c
+            self._set_act(o, self._act(qid, "n", base or ids[0], name_of(base or ids[0]), e[3] or 0, items,
+                                      casts.get("n%d" % (base or 0), 0), texts))
             if isinstance(e[2], str):
                 o["x"] = e[2]
             out.append(o)
         for entry in obj[0] or ():
-            e = _list(entry, 2)
+            e = _list(entry, 3)
             if not isinstance(e[0], (int, float)):
                 continue
             nid = int(e[0])
@@ -536,13 +719,15 @@ class FactionBuilder(object):
                 continue
             o = {"t": "use" if cast else "kill", "id": ["n", nid],
                  "p": self.places.cluster([("n%d" % nid, self.q.npcs[nid].get("spawns"))], target_level)}
-            if counts.get("n%d" % nid):
-                o["c"] = counts["n%d" % nid]
+            c = counts.get("n%d" % nid) or count_in_text(name_of(nid), texts, names)
+            if c:
+                o["c"] = c
+            self._set_act(o, self._act(qid, "n", nid, name_of(nid), e[2] or 0, items, casts.get("n%d" % nid, 0), texts))
             if isinstance(e[1], str):
                 o["x"] = e[1]
             out.append(o)
         for entry in obj[1] or ():
-            e = _list(entry, 2)
+            e = _list(entry, 3)
             if not isinstance(e[0], (int, float)):
                 continue
             oid = int(e[0])
@@ -552,6 +737,8 @@ class FactionBuilder(object):
                  "p": self.places.cluster([("o%d" % oid, self.q.objects[oid].get("spawns"))], self.level_of)}
             if counts.get("o%d" % oid):
                 o["c"] = counts["o%d" % oid]
+            self._set_act(o, self._act(qid, "o", oid, self.q.objects[oid].get("name") or "", e[2] or 0, items,
+                                      casts.get("o%d" % oid, 0), texts))
             if isinstance(e[1], str):
                 o["x"] = e[1]
             out.append(o)
@@ -567,6 +754,14 @@ class FactionBuilder(object):
             o = {"t": "item", "id": ["i", iid], "p": self.places.cluster(srcs, self.level_of)}
             if yields:
                 o["y"] = self._yields(yields)
+                if o["y"] and self._from_container(iid):
+                    o["ye"] = 1                          # the yields are estimated
+                elif o["y"]:
+                    # several items at once: the chance is not the yield (only where the difference shows)
+                    ch = {k: self.chances[(k, iid)] for k in o["y"] if (k, iid) in self.chances}
+                    ch = {k: v for k, v in ch.items() if abs(v - min(1.0, o["y"][k])) >= 0.005}
+                    if ch:
+                        o["ch"] = self._yields(ch)
             if counts.get("i%d" % iid):
                 o["c"] = counts["i%d" % iid]
             if isinstance(e[1], str):
@@ -585,6 +780,11 @@ class FactionBuilder(object):
         trig = rec.get("triggerEnd")
         if isinstance(trig, (list, tuple)) and len(trig) >= 2 and trig[1]:
             o = {"t": "explore", "p": self.places.single(trig[1])}
+            # an item to use at this place: only when the quest asks for the spell of exactly this item
+            item = next((i for i, spells in items if spells and vm is not None
+                         and any(vm["ReqSpellCast%d" % k] in spells for k in range(1, 5))), 0)
+            if item and not casts:
+                self._set_act(o, ("useitem", item))
             if isinstance(trig[0], str):
                 o["x"] = trig[0]
             out.append(o)
