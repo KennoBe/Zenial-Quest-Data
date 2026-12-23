@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "revision": "806ec4238cb7a236",
- "game": "1.60.1.71542",
+ "revision": "72366b7372164b07",
+ "game": "1.60.1.71619",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "7c0805d6bba8b87dd1f04074a916fc4de5c15c858124f7a38c8a74eabf7494e8",
+   "sha256": "558fa81c546338d986f5943957bc6dbb4c7e895e89a65ce9d69e4d21a1be69da",
    "bytes": 3107468,
    "counts": {
     "quests": 3830,
@@ -22,7 +22,7 @@
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "a6f53252c20b8a50745f12982fe2c3862243aa7a6d327166e24b397fede2307b",
+   "sha256": "df2aa5faccbade529f47cf530f2509fe672d94599a279c1f62d05d881a0ca7b5",
    "bytes": 3265043,
    "counts": {
     "quests": 4122,
@@ -43,7 +43,7 @@
    "name": "wago.tools (game tables, product wowf)",
    "url": "https://wago.tools/db2",
    "license": "game data, see README",
-   "version": "1.60.1.71542"
+   "version": "1.60.1.71619"
   },
   {
    "name": "Questie/QuestieDB (Forever release)",
@@ -55,7 +55,7 @@
    "name": "vmangos/core (db_latest, db-sqlite)",
    "url": "https://github.com/vmangos/core/releases/tag/db_latest",
    "license": "GPL-2.0-or-later",
-   "version": "89a0aef"
+   "version": "a69907e"
   }
  ]
 }
