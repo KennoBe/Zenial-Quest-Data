@@ -1,40 +1,40 @@
 {
  "schema": 1,
- "revision": "ec278d02448c8180",
- "game": "1.60.1.71542",
+ "revision": "eb8650821a8bd338",
+ "game": "1.60.1.71619",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "d53bce21f77d78489cfe32d1e49f0c5ec497d5022f7ecd84d03d9f04a5010bb2",
-   "bytes": 3120819,
+   "sha256": "d8fb773f56a8beff003eb28ab75f37baf98e2364c586fb2a6cdb1e1e72ca4fcc",
+   "bytes": 3137946,
    "counts": {
-    "quests": 3803,
-    "npcs": 5587,
-    "objects": 878,
-    "items": 2384,
-    "places": 6733,
-    "withXp": 2860,
-    "new": 1125,
-    "withGerman": 3620,
+    "quests": 3837,
+    "npcs": 5640,
+    "objects": 883,
+    "items": 2417,
+    "places": 6738,
+    "withXp": 2861,
+    "new": 1157,
+    "withGerman": 3633,
     "flightPoints": 36,
     "inns": 31
    }
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "82b245463bc8eb49b313b3b03728828cc49f1df846a3ebfdae42278e11ad4deb",
-   "bytes": 3286026,
+   "sha256": "a34ea663da5a9757a4317df4686d09c50a7cec2e86b9a574c39ae108d75da124",
+   "bytes": 3296064,
    "counts": {
-    "quests": 4110,
-    "npcs": 6016,
-    "objects": 962,
-    "items": 2403,
-    "places": 6960,
-    "withXp": 3161,
-    "new": 1223,
-    "withGerman": 3928,
+    "quests": 4129,
+    "npcs": 6065,
+    "objects": 967,
+    "items": 2413,
+    "places": 6965,
+    "withXp": 3162,
+    "new": 1240,
+    "withGerman": 3941,
     "flightPoints": 37,
-    "inns": 32
+    "inns": 33
    }
   }
  },
@@ -43,19 +43,19 @@
    "name": "wago.tools (game tables, product wowf)",
    "url": "https://wago.tools/db2",
    "license": "game data, see README",
-   "version": "1.60.1.71542"
+   "version": "1.60.1.71619"
   },
   {
    "name": "Questie/QuestieDB (Forever release)",
    "url": "https://github.com/Questie/QuestieDB",
    "license": "GPL-3.0 terms, see README",
-   "version": "v1.1.15 (8495a119bb78)"
+   "version": "v1.1.17 (f310acfb7b5a)"
   },
   {
    "name": "vmangos/core (db_latest, db-sqlite)",
    "url": "https://github.com/vmangos/core/releases/tag/db_latest",
    "license": "GPL-2.0-or-later",
-   "version": "89a0aef"
+   "version": "a69907e"
   }
  ]
 }
