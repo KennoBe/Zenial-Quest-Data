@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import tempfile
 import unittest
 
@@ -171,6 +172,35 @@ class DungeonFileTest(unittest.TestCase):
             got = world.read_dungeons(path)
         self.assertEqual(got[2437], {"n": "Ragefire Chasm", "alt": [], "zone": 1637, "at": [(1637, 52.6, 49.0)]})
         self.assertEqual(got[491]["alt"], [1717])
+
+
+class TemporaryGiverTest(unittest.TestCase):
+    """A quest giver that only comes with a script or an event does not count beside one that is always there."""
+
+    def starters(self, npcs):
+        vm = sqlite3.connect(":memory:")
+        vm.executescript("""
+            create table creature_template (entry); create table gameobject_template (entry);
+            create table creature (guid, id, id2, id3, id4, id5); create table gameobject (guid, id);
+            create table game_event_creature (guid, event); create table game_event_gameobject (guid, event);
+            insert into creature_template values (1855), (12126), (15731), (15766);
+            insert into creature values (1, 1855, 0, 0, 0, 0), (2, 15731, 0, 0, 0, 0), (3, 15766, 0, 0, 0, 0);
+            insert into game_event_creature values (2, 22), (3, -22);""")
+        b = quests.FactionBuilder(FakeDB({"name": "Q"}, {}), vm, FakeWorld(), {}, "H", (), ())
+        return b._without_temporary(npcs, [])[0]
+
+    def test_scripted_giver_is_left_out(self):
+        self.assertEqual(self.starters([1855, 12126]), [1855])
+
+    def test_event_giver_is_left_out(self):
+        self.assertEqual(self.starters([15731, 15766]), [15766])
+
+    def test_unknown_giver_stays(self):
+        self.assertEqual(self.starters([1855, 250000]), [1855, 250000])
+
+    def test_nobody_is_left_out_without_a_permanent_one(self):
+        self.assertEqual(self.starters([12126]), [12126])
+        self.assertEqual(self.starters([12126, 250000]), [12126, 250000])
 
 
 if __name__ == "__main__":

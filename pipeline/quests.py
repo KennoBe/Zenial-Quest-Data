@@ -254,6 +254,7 @@ class Places(object):
 class FactionBuilder(object):
     def __init__(self, qdb, vm, world, dungeons, faction, events=(), acts=()):
         self.q, self.vm, self.w = qdb, vm, world
+        self._there = {}
         self.faction = faction
         self.mask = FACTIONS[faction]
         self.events = set(events)
@@ -275,6 +276,32 @@ class FactionBuilder(object):
         if isinstance(v, dict):
             v = v.get("name")
         return v if isinstance(v, str) else ""
+
+    def _always_there(self, kind, ident):
+        """False when vmangos knows the NPC ("n") or object ("o") but no place where it always stands: it only comes with a
+        script or during an event, like Lord Tirion Fordring (12126) after "In Dreams". None when vmangos does not know it."""
+        if self.vm is None:
+            return None
+        key = (kind, ident)
+        if key not in self._there:
+            table, event = ("creature", "game_event_creature") if kind == "n" else ("gameobject", "game_event_gameobject")
+            if not self.vm.execute("select 1 from %s_template where entry=? limit 1" % table, (ident,)).fetchone():
+                self._there[key] = None
+            else:
+                ids = "? in (id, id2, id3, id4, id5)" if kind == "n" else "id=?"
+                self._there[key] = self.vm.execute(
+                    "select 1 from %s where %s and guid not in (select guid from %s where event>0) "
+                    "limit 1" % (table, ids, event), (ident,)).fetchone() is not None
+        return self._there[key]
+
+    def _without_temporary(self, npcs, objects):
+        """Of several NPCs and objects for the same quest only the ones that are always there count. The others are kept when
+        none of them is known to stand there."""
+        there = {("n", i): self._always_there("n", i) for i in npcs}
+        there.update({("o", i): self._always_there("o", i) for i in objects})
+        if True not in there.values():
+            return npcs, objects
+        return [i for i in npcs if there["n", i] is not False], [i for i in objects if there["o", i] is not False]
 
     def _vm_quest(self, qid):
         if self.vm is None:
@@ -532,11 +559,11 @@ class FactionBuilder(object):
 
         # starters
         st = []
+        npc_start, obj_start = self._without_temporary(npc_start, [o for o in _ids(starters[1]) if self.ref_object(o)])
         for nid in npc_start:
             st.append(["n", nid, self.places.single((self.q.npcs[nid] or {}).get("spawns"))])
-        for oid in _ids(starters[1]):
-            if self.ref_object(oid):
-                st.append(["o", oid, self.places.single(self.q.objects[oid].get("spawns"))])
+        for oid in obj_start:
+            st.append(["o", oid, self.places.single(self.q.objects[oid].get("spawns"))])
         for iid in _ids(starters[2]):
             self.ref_item(iid)
             srcs, yields = self._item_sources(iid)
@@ -550,12 +577,12 @@ class FactionBuilder(object):
         # finishers
         fin = _list(rec.get("finishedBy"), 2)
         en = []
-        for nid in _ids(fin[0]):
-            if self.ref_npc(nid):
-                en.append(["n", nid, self.places.single(self.q.npcs[nid].get("spawns"))])
-        for oid in _ids(fin[1]):
-            if self.ref_object(oid):
-                en.append(["o", oid, self.places.single(self.q.objects[oid].get("spawns"))])
+        npc_end, obj_end = self._without_temporary([n for n in _ids(fin[0]) if self.ref_npc(n)],
+                                                   [o for o in _ids(fin[1]) if self.ref_object(o)])
+        for nid in npc_end:
+            en.append(["n", nid, self.places.single(self.q.npcs[nid].get("spawns"))])
+        for oid in obj_end:
+            en.append(["o", oid, self.places.single(self.q.objects[oid].get("spawns"))])
         if en:
             out["e"] = en
 

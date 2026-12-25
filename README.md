@@ -53,7 +53,7 @@ Places are referenced by their index in `places`.
 | `lv` | mean level of the creatures here |
 | `el` | 1 if an elite creature is among them |
 
-A starter or finisher has up to three places (spread spawn points of the same NPC). An objective has up to four places: clusters of the spawn points of all its sources (110 yards around the densest point, largest first).
+A starter or finisher has up to three places (spread spawn points of the same NPC). When a quest has several, those that only come with a script or during an event (no permanent spawn in vmangos) are left out as long as another one is always there. An objective has up to four places: clusters of the spawn points of all its sources (110 yards around the densest point, largest first).
 
 ### quests
 

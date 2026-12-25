@@ -6,10 +6,10 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
-| Orgrimmar | 253 | 228 | 196 | 155 | 199 | 56 |
+| Orgrimmar | 249 | 224 | 196 | 155 | 195 | 56 |
 | Brachland | 176 | 175 | 165 | 149 | 156 | 29 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
-| Undercity | 134 | 133 | 125 | 80 | 86 | 43 |
+| Undercity | 136 | 135 | 125 | 80 | 88 | 43 |
 | Östliche Pestländer | 124 | 98 | 81 | 65 | 118 | 8 |
 | Schlingendorntal | 120 | 120 | 105 | 101 | 110 | 19 |
 | Tirisfal | 117 | 115 | 115 | 101 | 78 | 61 |
@@ -23,7 +23,7 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Flusslande | 87 | 87 | 84 | 87 | 42 | 87 |
 | Teufelswald | 80 | 80 | 46 | 71 | 78 | 4 |
 | Zul'Gurub | 80 | 80 | 49 | 66 | 80 | 0 |
-| Thunder Bluff | 76 | 76 | 64 | 66 | 73 | 5 |
+| Thunder Bluff | 78 | 78 | 64 | 66 | 75 | 5 |
 | Feralas | 72 | 72 | 64 | 49 | 54 | 23 |
 | Tausend Nadeln | 72 | 72 | 72 | 67 | 63 | 8 |
 | Ahn'Qiraj | 71 | 71 | 71 | 71 | 71 | 0 |
@@ -158,8 +158,8 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
-| Sturmwind | 253 | 251 | 238 | 186 | 195 | 63 |
-| Ironforge | 252 | 227 | 199 | 141 | 208 | 55 |
+| Sturmwind | 255 | 253 | 238 | 186 | 197 | 63 |
+| Ironforge | 248 | 223 | 199 | 141 | 204 | 55 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
 | Wald von Elwynn | 140 | 140 | 116 | 92 | 109 | 47 |
 | Schlingendorntal | 121 | 121 | 110 | 103 | 113 | 18 |
@@ -181,8 +181,8 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Ahn'Qiraj | 71 | 71 | 71 | 71 | 71 | 0 |
 | Westliche Pestländer | 69 | 69 | 62 | 65 | 69 | 1 |
 | Azshara | 64 | 64 | 61 | 60 | 48 | 26 |
+| Darnassus | 62 | 62 | 50 | 47 | 55 | 8 |
 | Winterspring | 60 | 59 | 54 | 40 | 56 | 5 |
-| Darnassus | 60 | 60 | 50 | 47 | 53 | 8 |
 | ohne Gebiet | 59 | 0 | 40 | 55 | 40 | 35 |
 | Rotkammgebirge | 58 | 57 | 51 | 45 | 45 | 18 |
 | Westfall | 57 | 57 | 56 | 55 | 48 | 18 |
